@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UML Diagrams – NIT5150 Assignment</title>
+<style>
+  body { font-family: 'Courier New', monospace; background: #1e1e2e; color: #cdd6f4; margin: 0; padding: 24px; }
+  h1 { text-align: center; color: #cba6f7; font-size: 1.4rem; margin-bottom: 32px; }
+  h2 { color: #89b4fa; font-size: 1rem; margin: 0 0 8px 0; }
+
+  .diagram-row { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; margin-bottom: 40px; }
+
+  .uml-box {
+    border: 2px solid #585b70;
+    border-radius: 6px;
+    overflow: hidden;
+    min-width: 280px;
+    max-width: 340px;
+    background: #181825;
+  }
+  .uml-box.highlight { border-color: #cba6f7; }
+
+  .uml-title {
+    background: #313244;
+    padding: 8px 14px;
+    font-weight: bold;
+    font-size: 1rem;
+    text-align: center;
+    color: #f5c2e7;
+    letter-spacing: 1px;
+  }
+  .uml-title.child { background: #1e1e2e; color: #89dceb; }
+
+  .uml-section {
+    padding: 8px 14px;
+    border-top: 1px solid #585b70;
+    font-size: 0.78rem;
+    line-height: 1.7;
+  }
+  .attr { color: #a6e3a1; }
+  .method { color: #fab387; }
+  .inherited { color: #6c7086; font-style: italic; }
+  .visibility { color: #89b4fa; }
+
+  /* Inheritance arrow */
+  .arrow-wrap { display: flex; align-items: center; justify-content: center; padding: 8px 0; }
+  .arrow {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    color: #cba6f7; font-size: 0.8rem;
+  }
+  .arrow-line { width: 2px; height: 36px; background: #cba6f7; }
+  .arrow-head { font-size: 1.4rem; line-height: 1; color: #cba6f7; }
+  .arrow-label { font-size: 0.7rem; color: #89b4fa; }
+
+  .section-label { color: #94e2d5; font-weight: bold; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+
+  hr.uml-div { border: none; border-top: 1px dashed #45475a; margin: 0; }
+</style>
+</head>
+<body>
+
+<h1>NIT5150 – UML Class Diagrams</h1>
+
+<!-- ══ TASK 1: Clock ══════════════════════════════════════════════════════ -->
+<h2 style="text-align:center; color:#cba6f7">Task 1 – Clock</h2>
+<div class="diagram-row">
+  <div class="uml-box highlight">
+    <div class="uml-title">Clock</div>
+
+    <div class="uml-section">
+      <div class="section-label">Attributes</div>
+      <div class="attr"><span class="visibility">- </span>hour : int &nbsp;&nbsp;[0..23]</div>
+      <div class="attr"><span class="visibility">- </span>minute : int &nbsp;[0..59]</div>
+      <div class="attr"><span class="visibility">- </span>second : int &nbsp;[0..59]</div>
+    </div>
+
+    <div class="uml-section">
+      <div class="section-label">Constructors</div>
+      <div class="method"><span class="visibility">+ </span>Clock()</div>
+      <div class="method"><span class="visibility">+ </span>Clock(hour, minute, second)</div>
+    </div>
+
+    <div class="uml-section">
+      <div class="section-label">Setters</div>
+      <div class="method"><span class="visibility">+ </span>setHour(h: int) : void</div>
+      <div class="method"><span class="visibility">+ </span>setMinute(m: int) : void</div>
+      <div class="method"><span class="visibility">+ </span>setSecond(s: int) : void</div>
+    </div>
+
+    <div class="uml-section">
+      <div class="section-label">Getters</div>
+      <div class="method"><span class="visibility">+ </span>getHour() : int</div>
+      <div class="method"><span class="visibility">+ </span>getMinute() : int</div>
+      <div class="method"><span class="visibility">+ </span>getSecond() : int</div>
+    </div>
+
+    <div class="uml-section">
+      <div class="section-label">Methods</div>
+      <div class="method"><span class="visibility">+ </span>toString() : str</div>
+      <div class="method"><span class="visibility">+ </span>addSeconds(s: int) : void</div>
+      <div class="method"><span class="visibility">+ </span>addMinutes(m: int) : void</div>
+      <div class="method"><span class="visibility">+ </span>addHours(h: int) : void</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TASK 2: CalendarClock ═════════════════════════════════════════════ -->
+<h2 style="text-align:center; color:#cba6f7">Task 2 – CalendarClock (extends Clock)</h2>
+<div class="diagram-row" style="flex-direction:column; align-items:center;">
+
+  <div class="uml-box highlight">
+    <div class="uml-title">Clock</div>
+    <div class="uml-section">
+      <div class="attr"><span class="visibility">- </span>hour, minute, second : int</div>
+    </div>
+    <div class="uml-section">
+      <div class="method"><span class="visibility">+ </span>setHour/Minute/Second(), getHour/Minute/Second()</div>
+      <div class="method"><span class="visibility">+ </span>toString(), addSeconds(), addMinutes(), addHours()</div>
+    </div>
+  </div>
+
+  <div class="arrow-wrap">
+    <div class="arrow">
+      <div class="arrow-line"></div>
+      <div class="arrow-head">△</div>
+      <div class="arrow-label">extends</div>
+    </div>
+  </div>
+
+  <div class="uml-box">
+    <div class="uml-title child">CalendarClock</div>
+
+    <div class="uml-section">
+      <div class="section-label">New Attributes</div>
+      <div class="attr"><span class="visibility">- </span>day : int &nbsp;&nbsp;[1..31]</div>
+      <div class="attr"><span class="visibility">- </span>month : int &nbsp;[1..12]</div>
+      <div class="attr"><span class="visibility">- </span>year : int &nbsp;&nbsp;[1..3000]</div>
+    </div>
+
+    <div class="uml-section">
+      <div class="section-label">Constructors</div>
+      <div class="method"><span class="visibility">+ </span>CalendarClock()</div>
+      <div class="method"><span class="visibility">+ </span>CalendarClock(day, month, year, hour, minute, second)</div>
+    </div>
+
+    <div class="uml-section">
+      <div class="section-label">Setters / Getters</div>
+      <div class="method"><span class="visibility">+ </span>setDay(d), setMonth(m), setYear(y)</div>
+      <div class="method"><span class="visibility">+ </span>getDay(), getMonth(), getYear()</div>
+    </div>
+
+    <div class="uml-section">
+      <div class="section-label">Methods</div>
+      <div class="method"><span class="visibility">+ </span>toString() : str &nbsp;<span style="color:#6c7086">// overrides</span></div>
+      <div class="method"><span class="visibility">+ </span>addDays(d: int) : void &nbsp;<span style="color:#f38ba8">// d ≥ 0</span></div>
+      <div class="method"><span class="visibility">+ </span>addMonths(m: int) : void &nbsp;<span style="color:#f38ba8">// m ≥ 0</span></div>
+      <div class="method"><span class="visibility">+ </span>addYears(y: int) : void</div>
+      <div class="method"><span class="visibility">+ </span>isLeapYear(year) : bool &nbsp;<span style="color:#6c7086">// static</span></div>
+      <div class="method"><span class="visibility">+ </span>daysInMonth(month, year) : int &nbsp;<span style="color:#6c7086">// static</span></div>
+    </div>
+
+    <div class="uml-section">
+      <div class="section-label">Inherited from Clock</div>
+      <div class="inherited">hour, minute, second, addSeconds(), addMinutes(), addHours(), getters/setters</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TASK 3: TimezoneClock ═════════════════════════════════════════════ -->
+<h2 style="text-align:center; color:#cba6f7">Task 3 – TimezoneClock (extends Clock)</h2>
+<div class="diagram-row" style="flex-direction:column; align-items:center;">
+
+  <div class="uml-box highlight">
+    <div class="uml-title">Clock</div>
+    <div class="uml-section">
+      <div class="attr"><span class="visibility">- </span>hour, minute, second : int</div>
+    </div>
+    <div class="uml-section">
+      <div class="method"><span class="visibility">+ </span>setHour/Minute/Second(), getHour/Minute/Second()</div>
+      <div class="method"><span class="visibility">+ </span>toString(), addSeconds(), addMinutes(), addHours()</div>
+    </div>
+  </div>
+
+  <div class="arrow-wrap">
+    <div class="arrow">
+      <div class="arrow-line"></div>
+      <div class="arrow-head">△</div>
+      <div class="arrow-label">extends</div>
+    </div>
+  </div>
+
+  <div class="uml-box">
+    <div class="uml-title child">TimezoneClock</div>
+
+    <div class="uml-section">
+      <div class="section-label">New Attribute</div>
+      <div class="attr"><span class="visibility">- </span>timezone : int &nbsp;[-12..14] &nbsp;<span style="color:#6c7086">// UTC offset</span></div>
+    </div>
+
+    <div class="uml-section">
+      <div class="section-label">Constructors</div>
+      <div class="method"><span class="visibility">+ </span>TimezoneClock()</div>
+      <div class="method"><span class="visibility">+ </span>TimezoneClock(hour, minute, second, timezone)</div>
+    </div>
+
+    <div class="uml-section">
+      <div class="section-label">Setter / Getter</div>
+      <div class="method"><span class="visibility">+ </span>setTimezone(tz: int) : void</div>
+      <div class="method"><span class="visibility">+ </span>getTimezone() : int</div>
+    </div>
+
+    <div class="uml-section">
+      <div class="section-label">Methods</div>
+      <div class="method"><span class="visibility">+ </span>toString() : str &nbsp;<span style="color:#6c7086">// overrides → "hh:mm:ss UTC±X:00"</span></div>
+      <div class="method"><span class="visibility">+ </span>convertToTimezone(target_tz: int) : TimezoneClock</div>
+    </div>
+
+    <div class="uml-section">
+      <div class="section-label">Inherited from Clock</div>
+      <div class="inherited">hour, minute, second, addSeconds(), addMinutes(), addHours(), getters/setters</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
